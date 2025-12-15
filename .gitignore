@@ -1,0 +1,36 @@
+# Ympäristömuuttujat ja salaisuudet
+# ÄLÄ KOSKAAN LISÄÄ NÄITÄ TIEDOSTOJA VERSIONHALLINTAAN!
+.env
+.env.*
+.env.local
+!.env.example
+
+# Riippuvuudet
+node_modules/
+
+# Build-kansion tuotokset ja välimuistit
+dist/
+build/
+out/
+.next/
+
+# Lokitiedostot
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testaus- ja kattavuusraportit
+coverage/
+.nyc_output/
+
+# IDE- ja editorikohtaiset asetukset
+.idea/
+.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+!/.vscode/launch.json
+
+# Käyttöjärjestelmän luomat tiedostot
+.DS_Store
+Thumbs.db
