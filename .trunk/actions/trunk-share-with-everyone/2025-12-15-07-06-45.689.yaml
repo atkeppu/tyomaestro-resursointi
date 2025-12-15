@@ -1,0 +1,15 @@
+action_id: trunk-share-with-everyone
+date: 2025-12-15 07:06:45
+run: trunk config share --notify --allow-daemon-start=false
+run_from: ""
+trigger: schedule 24h
+result:
+  exit_code: 1
+  out: ""
+  err: Exception occurred while executing 'trunk-share-with-everyone'. See .trunk\out\lfPGa.yaml for details.
+  error_path: C:\PYTHONOHJELMAT\tyomaestro-resursointi\.trunk\out\lfPGa.yaml
+timestamp: 1765782405
+full_timestamp:
+  nanos: 689836000
+  seconds: 1765782405
+trunk_version: 1.22.0

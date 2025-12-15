@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "yoavbls.pretty-ts-errors",
+    "aaron-bond.better-comments",
+    "eamodio.gitlens",
+    "ms-vscode.vscode-typescript-next",
+    "github.copilot",
+    "ms-python.python",
+    "ms-python.black-formatter",
+    "ms-python.isort",
+    "ms-toolsai.jupyter",
+    "visualstudioexptteam.vscodeintellicode"
+  ]
+}

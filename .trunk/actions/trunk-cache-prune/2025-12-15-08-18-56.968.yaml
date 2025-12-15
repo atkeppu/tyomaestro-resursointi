@@ -1,0 +1,15 @@
+action_id: trunk-cache-prune
+date: 2025-12-15 08:18:56
+run: trunk cache prune --allow-daemon-start=false
+run_from: ""
+trigger: schedule 24h
+result:
+  exit_code: 1
+  out: ""
+  err: Exception occurred while executing 'trunk-cache-prune'. See .trunk\out\33F3m.yaml for details.
+  error_path: C:\PYTHONOHJELMAT\tyomaestro-resursointi\.trunk\out\33F3m.yaml
+timestamp: 1765786736
+full_timestamp:
+  nanos: 968098000
+  seconds: 1765786736
+trunk_version: 1.22.0

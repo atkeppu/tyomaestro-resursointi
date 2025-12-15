@@ -1,0 +1,15 @@
+action_id: trunk-cache-prune
+date: 2025-12-15 07:29:26
+run: trunk cache prune --allow-daemon-start=false
+run_from: ""
+trigger: schedule 24h
+result:
+  exit_code: 1
+  out: ""
+  err: Exception occurred while executing 'trunk-cache-prune'. See .trunk\out\WhgAx.yaml for details.
+  error_path: C:\PYTHONOHJELMAT\tyomaestro-resursointi\.trunk\out\WhgAx.yaml
+timestamp: 1765783766
+full_timestamp:
+  nanos: 757894000
+  seconds: 1765783766
+trunk_version: 1.22.0

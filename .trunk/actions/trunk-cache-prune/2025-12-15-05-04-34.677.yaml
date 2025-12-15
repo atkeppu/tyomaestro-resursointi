@@ -1,0 +1,15 @@
+action_id: trunk-cache-prune
+date: 2025-12-15 05:04:34
+run: trunk cache prune --allow-daemon-start=false
+run_from: ""
+trigger: schedule 24h
+result:
+  exit_code: 1
+  out: ""
+  err: Exception occurred while executing 'trunk-cache-prune'. See .trunk\out\Se5rZ.yaml for details.
+  error_path: C:\PYTHONOHJELMAT\tyomaestro-resursointi\.trunk\out\Se5rZ.yaml
+timestamp: 1765775074
+full_timestamp:
+  nanos: 677968000
+  seconds: 1765775074
+trunk_version: 1.22.0

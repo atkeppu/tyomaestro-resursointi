@@ -1,0 +1,15 @@
+action_id: trunk-share-with-everyone
+date: 2025-12-15 08:18:56
+run: trunk config share --notify --allow-daemon-start=false
+run_from: ""
+trigger: schedule 24h
+result:
+  exit_code: 1
+  out: ""
+  err: Exception occurred while executing 'trunk-share-with-everyone'. See .trunk\out\YdSQP.yaml for details.
+  error_path: C:\PYTHONOHJELMAT\tyomaestro-resursointi\.trunk\out\YdSQP.yaml
+timestamp: 1765786736
+full_timestamp:
+  nanos: 968042000
+  seconds: 1765786736
+trunk_version: 1.22.0

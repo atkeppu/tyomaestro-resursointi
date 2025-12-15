@@ -1,0 +1,15 @@
+action_id: trunk-cache-prune
+date: 2025-12-15 07:06:45
+run: trunk cache prune --allow-daemon-start=false
+run_from: ""
+trigger: schedule 24h
+result:
+  exit_code: 1
+  out: ""
+  err: Exception occurred while executing 'trunk-cache-prune'. See .trunk\out\j0Cu9.yaml for details.
+  error_path: C:\PYTHONOHJELMAT\tyomaestro-resursointi\.trunk\out\j0Cu9.yaml
+timestamp: 1765782405
+full_timestamp:
+  nanos: 689853000
+  seconds: 1765782405
+trunk_version: 1.22.0

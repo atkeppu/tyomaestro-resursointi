@@ -1,0 +1,20 @@
+{
+  "features": [
+    "commitlint",
+    "docker",
+    "git",
+    "github-actions",
+    "gitleaks",
+    "jest",
+    "msw",
+    "nextjs",
+    "playwright",
+    "semantic-release",
+    "shadcn",
+    "shadcn-ui",
+    "tailwind",
+    "trunk",
+    "typescript",
+    "vscode"
+  ]
+}

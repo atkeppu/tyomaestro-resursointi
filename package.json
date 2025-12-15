@@ -32,5 +32,16 @@
     "tailwindcss": "^4.1.18",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.9.3"
-  }
+  },
+  "scripts": {
+    "prepare": "husky install",
+    "dev": "cross-env NEXT_TELEMETRY_DISABLED=1 next dev --webpack",
+    "dev:debug": "cross-env NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS='--inspect=0.0.0.0:9229' next dev --webpack"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "license": "MIT"
 }

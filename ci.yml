@@ -1,0 +1,44 @@
+# Tämä on GitHub Actions -työnkulun (workflow) perustiedosto CI:lle (Continuous Integration).
+# Se suoritetaan automaattisesti, kun koodia työnnetään (push) tai kun luodaan pull request.
+
+name: Next.js CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    # Työ ajetaan uusimmalla Ubuntulla
+    runs-on: ubuntu-latest
+
+    steps:
+      # Vaihe 1: Kassaa koodin repositoriosta, jotta workflow voi käyttää sitä.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Vaihe 2: Asentaa oikean Node.js-version.
+      # Käytä 'cache'-optiota nopeuttaaksesi riippuvuuksien asennusta tulevissa ajoissa.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Voit vaihtaa tämän projektisi käyttämään Node-versioon
+          cache: 'npm'
+
+      # Vaihe 3: Asentaa projektin riippuvuudet.
+      - name: Install dependencies
+        run: npm ci
+
+      # Vaihe 4: Ajaa lintterin tarkistaakseen koodin laadun ja tyylin.
+      - name: Run linter
+        run: npm run lint
+
+      # Vaihe 5: Ajaa testit. Tämä komento olettaa, että Jest on konfiguroitu.
+      - name: Run tests
+        run: npm test
+
+      # Vaihe 6: Rakentaa tuotantoversion varmistaakseen, ettei käännösvirheitä ole.
+      - name: Build project
+        run: npm run build

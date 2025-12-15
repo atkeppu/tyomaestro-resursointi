@@ -1,0 +1,23 @@
+# Gitleaks-konfiguraatiotiedosto
+# Tässä tiedostossa voit määritellä sääntöjä ja poikkeuksia salaisuuksien skannaukseen.
+
+title = "gitleaks config"
+
+[allowlist]
+description = "Sallittujen listalla olevat kohteet ohitetaan skannauksessa."
+
+# Ohitetaan yleiset tiedostot, jotka usein aiheuttavat vääriä positiivisia.
+paths = [
+    '''package-lock\.json''',
+    '''pnpm-lock\.yaml''',
+    '''yarn\.lock''',
+    '''\.snap$''',
+    '''\.svg$'''
+]
+
+# Ohitetaan yleiset esimerkkiavaimet ja tunnisteet.
+# Voit lisätä tähän omia säännöllisiä lausekkeitasi.
+regexps = [
+    '''turpeinen\.sami@gmail\.com''',
+    '''-----BEGIN OPENSSH PRIVATE KEY-----'''
+]

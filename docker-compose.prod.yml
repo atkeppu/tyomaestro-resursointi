@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  app:
+    # Tuotannossa käytetään valmiiksi rakennettua kuvaa, joka on luotu Dockerfile.prod -tiedostolla.
+    # Sinun tulee rakentaa tämä kuva ensin komennolla:
+    # docker build -f Dockerfile.prod -t ghcr.io/Sami Turpeinen/tyomaestro-resursointi:latest .
+    # IMAGE_TAG-ympäristömuuttujalla voidaan määrittää käytettävä versio. Oletus on 'latest'.
+    image: "ghcr.io/sami turpeinen/tyomaestro-resursointi:${IMAGE_TAG:-latest}"
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    # Huom: Tuotannossa ei mountata lähdekoodia. Kaikki tarvittava on kuvassa.
+
+volumes:

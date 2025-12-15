@@ -1,7 +1,4 @@
-
 # tyomaestro-resursointi
-
-
 
 ---
 
@@ -14,6 +11,7 @@
 - [Suositellut VS Code -laajennukset](#suositellut-vs-code--laajennukset)
 - [Ympäristömuuttujat](#ympäristömuuttujat)
 - [Docker-käyttö](#docker-käyttö)
+
 ---
 
 ## Teknologiapino
@@ -37,12 +35,14 @@ Varmista, että seuraavat työkalut on asennettu koneellesi:
 ### Asennus
 
 1.  **Kloonaa repositorio**
+
     ```bash
     git clone <repositoryn-url>
     cd tyomaestro-resursointi
     ```
 
 2.  **Asenna riippuvuudet**
+
     ```bash
     npm install
     ```
@@ -60,7 +60,6 @@ Varmista, että seuraavat työkalut on asennettu koneellesi:
 - `npm run lint`: Tarkistaa koodin laadun ESLint-sääntöjen mukaisesti.
 - `npm run format`: Muotoilee koko projektin koodin Prettier-sääntöjen mukaisesti.
 - `npm run build`: Rakentaa sovelluksen tuotantoversiota varten.
-
 
 ## Suositellut VS Code -laajennukset
 

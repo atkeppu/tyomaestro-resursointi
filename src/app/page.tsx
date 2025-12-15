@@ -13,10 +13,10 @@ export default function HomePage() {
   return (
     <main className="container">
       <div className="card">
-        <h1 className="title">Tervetuloa uuteen projektiisi!</h1>
+        <h1 className="title">Tervetuloa uuteen projektiisi!13</h1>
 
         <p className="subtitle">
-          Projekti on luotu onnistuneesti. Aloita muokkaamalla tiedostoa:{" "}
+          Projekti on luotu onnistuneesti. Aloita muokkaamalla tiedosto4a:{" "}
           <code>app/page.tsx</code>
         </p>
 

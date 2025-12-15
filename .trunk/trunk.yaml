@@ -1,0 +1,23 @@
+# This is a Trunk.io configuration file.
+# For more information, see: https://docs.trunk.io/
+
+version: 0.1
+cli:
+  version: 1.22.0
+plugins:
+  sources:
+    - id: trunk
+      uri: https://github.com/trunk-io/plugins
+      ref: v1.6.0
+lint:
+  enabled:
+    - actionlint@1.7.1
+    - black@24.4.2
+    - eslint@8.57.0
+    - gitleaks@8.18.2
+    - isort@5.13.2
+    - markdownlint@0.41.0
+    - prettier@3.3.3
+    - ruff@0.5.5
+    - taplo@0.8.1
+    - trivy@0.53.0

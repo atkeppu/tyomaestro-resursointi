@@ -1,0 +1,69 @@
+# Tiedoston nimi: .github/workflows/rollback.yml
+name: Manuaalinen Rollback
+
+on:
+  # Tämä mahdollistaa työnkulun manuaalisen käynnistämisen GitHubin Actions-välilehdeltä
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Docker-kuvan tagi (commit SHA), johon palataan"
+        required: true
+        type: string
+
+jobs:
+  rollback_production:
+    name: Rollback Production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy previous version to server via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            # Siirry projektin hakemistoon palvelimella
+            # VAIHDA TÄMÄ POLKU OIKEAKSI! Esim. /home/ubuntu/my-project
+            cd /path/to/your/project
+
+            # --- LEVYTILAN TARKISTUS ---
+            THRESHOLD_GB=5
+            AVAILABLE_GB=$(df -BG --output=avail / | tail -n 1 | tr -d 'G')
+
+            echo "Tarkistetaan levytilaa... Saatavilla: $AVAILABLE_GB GB, Vaadittu: $THRESHOLD_GB GB."
+
+            if [ "$AVAILABLE_GB" -lt "$THRESHOLD_GB" ]; then
+              echo "VIRHE: Ei tarpeeksi levytilaa rollbackia varten."
+              exit 1
+            fi
+            # --- TARKISTUS PÄÄTTYY ---
+
+            # Asetetaan IMAGE_TAG-ympäristömuuttuja käyttäjän antaman syötteen perusteella
+            export IMAGE_TAG=${{ github.event.inputs.tag }}
+
+            echo "Suoritetaan rollback versioon: $IMAGE_TAG"
+
+            # Hae määritelty Docker-kuva GitHub Container Registrystä
+            docker pull ghcr.io/${{ github.repository }}:$IMAGE_TAG
+
+            # Käynnistä sovellus uudelleen käyttäen docker-compose.prod.yml-tiedostoa.
+            # Koska IMAGE_TAG on asetettu, Docker Compose käyttää nyt vanhaa kuvaa.
+            docker-compose -f docker-compose.prod.yml up -d
+
+            echo "Rollback suoritettu."
+
+      - name: Send Slack Notification on Rollback Status
+        if: always()
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_COLOR: ${{ job.status == 'success' && 'warning' || 'danger' }}
+          SLACK_MESSAGE: |
+            *Manuaalinen Rollback (${{ job.status == 'success' && 'Onnistui' || 'Epäonnistui' }})*
+            Projekti: `${{ github.repository }}`
+            Palautettu versioon: `${{ github.event.inputs.tag }}`
+            Käynnistäjä: `${{ github.actor }}`
+          SLACK_TITLE: "Rollback Status"
+          SLACK_FOOTER: "GitHub Actions Workflow"
